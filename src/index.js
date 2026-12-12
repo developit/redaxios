@@ -214,7 +214,7 @@ function create(defaults) {
 				.then((data) => {
 					response.data = data;
 					// its okay if this fails: response.data will be the unparsed value:
-					response.data = JSON.parse(data);
+					if (res.status !== 204) response.data = JSON.parse(data);
 				})
 				.catch(Object)
 				.then(() => {
