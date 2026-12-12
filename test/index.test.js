@@ -45,6 +45,17 @@ describe('redaxios', () => {
 			expect(res.data).toEqual({ hello: 'world' });
 		});
 
+		it('should skip JSON parsing for 204 responses', async () => {
+			const parse = spyOn(JSON, 'parse').and.callThrough();
+			const res = await axios.get('/empty', {
+				fetch: async () => new Response(null, { status: 204 })
+			});
+
+			expect(res.status).toEqual(204);
+			expect(res.data).toEqual('');
+			expect(parse).not.toHaveBeenCalledWith('');
+		});
+
 		it('should fall back to text for non-JSON by default', async () => {
 			const res = await axios.get(textExample);
 			expect(res.data).toEqual('some example content');
